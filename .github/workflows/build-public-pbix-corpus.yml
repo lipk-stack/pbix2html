@@ -31,11 +31,13 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build corpus
+        shell: bash
         env:
+          CORPUS_TARGET: ${{ inputs.target }}
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/build_pbix_corpus.py \
-            --target "${{ inputs.target }}" \
+            --target "$CORPUS_TARGET" \
             ${{ inputs.allow_search && '--allow-search' || '' }} \
             ${{ inputs.best_effort && '--best-effort' || '' }} \
             --out corpus 2>&1 | tee corpus-builder.log
